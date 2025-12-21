@@ -13,8 +13,8 @@ public class ItemBasedRankDisplay : MonoBehaviour
     [System.Serializable]
     public class RankEntry
     {
-        public string playfabItemID;   // e.g., "OwnerBadge"
-        public string displayName;     // e.g., "OWNER"
+        public string playfabItemID;
+        public string displayName;
     }
 
     [Header("Rank Table (Top = Highest Priority)")]
@@ -40,9 +40,9 @@ public class ItemBasedRankDisplay : MonoBehaviour
 
     void OnInventoryReceived(GetUserInventoryResult result)
     {
-        string foundRank = "MEMBER"; // Default rank
+        string foundRank = "MEMBER"; // Default Rank
 
-        // Loop through table in order (top = highest)
+
         foreach (RankEntry entry in rankTable)
         {
             if (result.Inventory.Exists(item => item.ItemId == entry.playfabItemID))

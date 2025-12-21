@@ -10,29 +10,15 @@ public class ItemBasedRankDisplay : MonoBehaviour
     public Playfablogin playfabloginscript;
     public TextMeshPro rankText;
 
-    private Dictionary<string, string> rankItems = new Dictionary<string, string>()
+    [System.Serializable]
+    public class RankEntry
     {
-        //Playfab ID First and What you want to display second
-        { "OwnerBadge", "OWNER" },
-        { "DevBadge", "DEV" },
-        { "ModBadge", "MOD" },
-        { "T-ModBadge", "TRIAL MOD" },
-        { "BetaTester", "BETA TESTER " },
-        { "ContentCreatorBadge", "CONTENT CREATOR" },
-        { "ArtistBadge", "ARTIST" }
-    };
+        public string playfabItemID;   // e.g., "OwnerBadge"
+        public string displayName;     // e.g., "OWNER"
+    }
 
-    private List<string> rankPriority = new List<string>()
-    {
-        // List of item IDs in order of priority
-        "OwnerBadge",
-        "DevBadge",
-        "ModBadge",
-        "T-ModBadge",
-        "BetaTester",
-        "ContentCreatorBadge",
-        "ArtistBadge"
-    };
+    [Header("Rank Table (Top = Highest Priority)")]
+    public List<RankEntry> rankTable = new List<RankEntry>();
 
     private bool hasFetchedRank = false;
 
@@ -54,14 +40,14 @@ public class ItemBasedRankDisplay : MonoBehaviour
 
     void OnInventoryReceived(GetUserInventoryResult result)
     {
-        //Default Rank
-        string foundRank = "MEMBER";
+        string foundRank = "MEMBER"; // Default rank
 
-        foreach (string rankItem in rankPriority)
+        // Loop through table in order (top = highest)
+        foreach (RankEntry entry in rankTable)
         {
-            if (result.Inventory.Exists(item => item.ItemId == rankItem))
+            if (result.Inventory.Exists(item => item.ItemId == entry.playfabItemID))
             {
-                foundRank = rankItems[rankItem];
+                foundRank = entry.displayName;
                 break;
             }
         }
